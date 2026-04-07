@@ -118,14 +118,14 @@ useEffect(() => {
         <div className="flex justify-between items-center h-16">
           
           {/* Logo - UPDATED WITH IMAGE */}
-          <Link to="/" className="flex items-center group">
-  <h1
-    className="text-2xl font-extrabold bg-gradient-to-r from-red-500 via-red-600 to-red-700 bg-clip-text text-transparent 
-               transition-transform duration-200 group-hover:scale-105"
-  >
-    VEGATAS
-  </h1>
+         <Link to="/" className="flex items-center group">
+  <img
+    src="/image.png"
+    alt="VEGATAS Logo"
+    className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+  />
 </Link>
+
 
 
           {/* Desktop Navigation */}
@@ -179,7 +179,7 @@ useEffect(() => {
                   }`}
                 >
                   <ClockIcon className="h-5 w-5 mr-1.5" />
-                  <span className="hidden xl:inline">Booking</span>
+                  <span className="hidden xl:inline">My Past Bookings</span>
                 </Link>
 
                 {/* Logout */}
@@ -195,15 +195,15 @@ useEffect(() => {
               <>
                 <Link
                   to="/login"
-                  className="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 border border-gray-300 hover:border-indigo-300"
+                  className="text-gray-700 hover:text-red-600 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 border border-gray-300 hover:border-red-300"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-5 py-2 rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                  className="bg-gradient-to-r from-red-600 to-red-600 hover:from-red-700 hover:to-red-700 text-white px-5 py-2 rounded-lg text-sm font-medium shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
                 >
-                  Register as new customer
+                  Register
                 </Link>
               </>
             )}
@@ -248,18 +248,7 @@ useEffect(() => {
             {/* Service History (Mobile) */}
             {isAuthenticated && user && (
               <>
-                <Link
-                  to="/service-history"
-                  className={`flex items-center px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    location.pathname === '/service-history'
-                      ? 'bg-green-600 text-white'
-                      : 'text-gray-700 hover:bg-green-50 hover:text-green-600 border border-green-200'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <ClipboardDocumentListIcon className="h-6 w-6 mr-3" />
-                  Service History
-                </Link>
+               
 
                 {/* Booking History (Mobile) */}
                 <Link
@@ -272,7 +261,7 @@ useEffect(() => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <ClockIcon className="h-6 w-6 mr-3" />
-                  Booking History
+                  My Past Bookings
                 </Link>
               </>
             )}

@@ -48,15 +48,12 @@ const Footer = () => {
           {/* Company Info */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center group">
-  <h1
-    className="text-2xl font-extrabold bg-gradient-to-r from-red-500 via-red-600 to-red-700 bg-clip-text text-transparent 
-               transition-transform duration-200 group-hover:scale-105"
-  >
-    VEGATAS
-  </h1>
+  <img
+    src="/image.png"
+    alt="VEGATAS Logo"
+    className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+  />
 </Link>
-
-
 
             <p className="text-gray-400 text-sm mb-4 leading-relaxed">
               Your trusted partner for two-wheeler rentals in Pune. Quality bikes, servicing, and spare parts.
@@ -182,13 +179,13 @@ const Footer = () => {
           {/* Company Info - Always Visible */}
           <div className="mb-6 pb-6 border-b border-gray-700">
             <Link to="/" className="flex items-center group">
-  <h1
-    className="text-2xl font-extrabold bg-gradient-to-r from-red-500 via-red-600 to-red-700 bg-clip-text text-transparent 
-               transition-transform duration-200 group-hover:scale-105"
-  >
-    VEGATAS
-  </h1>
+  <img
+    src="/image.png"
+    alt="VEGATAS Logo"
+    className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105 mb-3"
+  />
 </Link>
+
 
 
             <p className="text-gray-400 text-xs mb-4 leading-relaxed">

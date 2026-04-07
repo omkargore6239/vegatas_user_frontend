@@ -65,11 +65,11 @@ const RedirectingAnimation = ({ message = 'Redirecting...' }) => {
         <div className="text-center">
           <div className="relative mx-auto w-24 h-24 mb-6">
             <div className="absolute inset-0">
-              <div className="w-full h-full border-4 border-indigo-200 rounded-full"></div>
-              <div className="absolute inset-0 w-full h-full border-4 border-indigo-600 rounded-full border-t-transparent animate-spin-slow"></div>
+              <div className="w-full h-full border-4 border-red-200 rounded-full"></div>
+              <div className="absolute inset-0 w-full h-full border-4 border-red-600 rounded-full border-t-transparent animate-spin-slow"></div>
             </div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-full animate-pulse"></div>
+              <div className="w-12 h-12 bg-gradient-to-br from-red-400 to-purple-600 rounded-full animate-pulse"></div>
             </div>
           </div>
           
@@ -77,9 +77,9 @@ const RedirectingAnimation = ({ message = 'Redirecting...' }) => {
           <p className="text-gray-600">Please wait a moment...</p>
           
           <div className="flex justify-center space-x-2 mt-4">
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
           </div>
         </div>
       </div>
@@ -165,8 +165,8 @@ const OTPInput = ({ length = 4, onComplete, loading = false, showHint = false })
             ref={ref => (inputRef.current[index] = ref)}
             disabled={loading}
             className={`w-14 h-14 text-center text-xl font-semibold border-2 rounded-lg 
-            ${otp[index] ? 'border-indigo-500 bg-indigo-50' : 'border-gray-300'}
-            focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 
+            ${otp[index] ? 'border-red-500 bg-red-50' : 'border-gray-300'}
+            focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 
             disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200`}
             placeholder="•"
           />
@@ -569,17 +569,17 @@ const Register = () => {
       <>
         {showRegisterSuccess && <SuccessAnimation message="Registration successful! Welcome to VegoBike!" />}
         
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-red-50 py-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-md mx-auto">
             <div className="text-center mb-8">
               <div className="flex justify-center mb-4">
-                <div className="bg-indigo-100 p-3 rounded-full">
-                  <ShieldCheckIcon className="h-8 w-8 text-indigo-600" />
+                <div className="bg-red-100 p-3 rounded-full">
+                  <ShieldCheckIcon className="h-8 w-8 text-red-600" />
                 </div>
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Verify Your Phone</h2>
               <p className="text-gray-600 mb-2">Enter the 4-digit code sent to</p>
-              <p className="text-indigo-600 font-semibold">+91 {formData.phoneNumber}</p>
+              <p className="text-red-600 font-semibold">+91 {formData.phoneNumber}</p>
               {developmentMode && (
                 <p className="text-sm text-green-600 mt-2 font-medium">🧪 Test OTP: 1234</p>
               )}
@@ -624,7 +624,7 @@ const Register = () => {
                       type="button"
                       onClick={handleResendOTP}
                       disabled={otpLoading}
-                      className="text-indigo-600 hover:text-indigo-500 font-medium disabled:opacity-50 transition-colors text-sm"
+                      className="text-red-600 hover:text-red-500 font-medium disabled:opacity-50 transition-colors text-sm"
                     >
                       {otpLoading ? 'Sending...' : 'Resend OTP'}
                     </button>
@@ -659,20 +659,20 @@ const Register = () => {
       {showOtpSuccess && <SuccessAnimation message="OTP sent to your phone!" />}
       {redirecting && <RedirectingAnimation message="Redirecting to Login" />}
       
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-red-50 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
-              <div className="bg-indigo-100 p-3 rounded-full">
-                <UserIcon className="h-8 w-8 text-indigo-600" />
+              <div className="bg-red-100 p-3 rounded-full">
+                <UserIcon className="h-8 w-8 text-red-600" />
               </div>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-2">Create Your Account</h2>
             <p className="text-gray-600 mb-2">Join VegoBike with OTP verification</p>
-            <p className="text-sm text-indigo-600 font-medium">🔒 No password required</p>
+            <p className="text-sm text-red-600 font-medium">🔒 No password required</p>
             <p className="mt-4 text-sm text-gray-500">
               Already have an account?{' '}
-              <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+              <Link to="/login" className="font-medium text-red-600 hover:text-red-500 transition-colors">
                 Sign in here
               </Link>
             </p>
@@ -712,7 +712,7 @@ const Register = () => {
                       onChange={handleChange}
                       required
                       className={`block w-full pl-10 pr-3 py-3 border rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors ${
-                        validationErrors.name ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                        validationErrors.name ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-red-500'
                       }`}
                       placeholder="Enter your full name"
                     />
@@ -737,7 +737,7 @@ const Register = () => {
                       onChange={handleChange}
                       required
                       className={`block w-full pl-10 pr-3 py-3 border rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors ${
-                        validationErrors.email ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                        validationErrors.email ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-red-500'
                       }`}
                       placeholder="your.email@example.com"
                     />
@@ -766,7 +766,7 @@ const Register = () => {
                       maxLength={10}
                       required
                       className={`block w-full pl-16 pr-3 py-3 border rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors ${
-                        validationErrors.phoneNumber ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                        validationErrors.phoneNumber ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-red-500'
                       }`}
                       placeholder="9876543210"
                     />
@@ -794,7 +794,7 @@ const Register = () => {
                       onChange={handleChange}
                       maxLength={10}
                       className={`block w-full pl-16 pr-3 py-3 border rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors ${
-                        validationErrors.alternateNumber ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                        validationErrors.alternateNumber ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-red-500'
                       }`}
                       placeholder="Optional"
                     />
@@ -813,70 +813,12 @@ const Register = () => {
                     rows={3}
                     value={formData.address}
                     onChange={handleChange}
-                    className="block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors resize-none"
+                    className="block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors resize-none"
                     placeholder="Enter your address (optional)"
                   />
                 </div>
               </div>
 
-              {/* Banking Section */}
-              <div className="border-t border-gray-200 pt-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-                  <BanknotesIcon className="h-5 w-5 text-indigo-600 mr-2" />
-                  Banking Information (Optional)
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="accountNumber" className="block text-sm font-medium text-gray-700 mb-2">
-                      Account Number
-                    </label>
-                    <input
-                      id="accountNumber"
-                      name="accountNumber"
-                      type="text"
-                      value={formData.accountNumber}
-                      onChange={handleChange}
-                      className="block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
-                      placeholder="Enter account number"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="ifsc" className="block text-sm font-medium text-gray-700 mb-2">
-                      IFSC Code
-                    </label>
-                    <input
-                      id="ifsc"
-                      name="ifsc"
-                      type="text"
-                      value={formData.ifsc}
-                      onChange={handleChange}
-                      maxLength={11}
-                      className={`block w-full px-3 py-3 border rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors ${
-                        validationErrors.ifsc ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
-                      }`}
-                      placeholder="SBIN0123456"
-                    />
-                    {validationErrors.ifsc && <p className="text-xs text-red-600 mt-1">{validationErrors.ifsc}</p>}
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label htmlFor="upiId" className="block text-sm font-medium text-gray-700 mb-2">
-                      UPI ID
-                    </label>
-                    <input
-                      id="upiId"
-                      name="upiId"
-                      type="text"
-                      value={formData.upiId}
-                      onChange={handleChange}
-                      className="block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
-                      placeholder="yourname@paytm"
-                    />
-                  </div>
-                </div>
-              </div>
 
               {/* Profile Image */}
               <div className="border-t border-gray-200 pt-6">
@@ -901,7 +843,7 @@ const Register = () => {
                     type="file"
                     accept="image/*"
                     onChange={handleChange}
-                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition-colors"
+                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 transition-colors"
                   />
                 </div>
                 {/* <p className="text-xs text-gray-500 mt-1">Max 2MB, JPG/PNG/WebP</p> */}
@@ -912,7 +854,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={loading || Object.keys(validationErrors).length > 0}
-                  className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105"
+                  className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105"
                 >
                   {loading ? (
                     <>

@@ -54,17 +54,17 @@ const SuccessAnimation = ({ message }) => {
 // ✅ MODERN: Redirecting Animation
 const RedirectingAnimation = ({ message = 'Redirecting to Registration' }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-red-50 via-purple-50 to-pink-50 animate-fade-in">
       <div className="bg-white/95 backdrop-blur-xl rounded-3xl p-8 max-w-sm mx-4 shadow-2xl border border-white/20 animate-scale-bounce">
         <div className="text-center">
           {/* Animated spinner */}
           <div className="relative mx-auto w-24 h-24 mb-6">
             <div className="absolute inset-0">
-              <div className="w-full h-full border-4 border-indigo-200 rounded-full"></div>
-              <div className="absolute inset-0 w-full h-full border-4 border-indigo-600 rounded-full border-t-transparent animate-spin-slow"></div>
+              <div className="w-full h-full border-4 border-red-200 rounded-full"></div>
+              <div className="absolute inset-0 w-full h-full border-4 border-red-600 rounded-full border-t-transparent animate-spin-slow"></div>
             </div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-full animate-pulse"></div>
+              <div className="w-12 h-12 bg-gradient-to-br from-red-400 to-purple-600 rounded-full animate-pulse"></div>
             </div>
           </div>
           
@@ -73,9 +73,9 @@ const RedirectingAnimation = ({ message = 'Redirecting to Registration' }) => {
           
           {/* Loading dots */}
           <div className="flex justify-center space-x-2 mt-4">
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-2 h-2 bg-indigo-600 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
           </div>
         </div>
       </div>
@@ -161,8 +161,8 @@ const OTPInput = ({ length = 4, onComplete, loading = false, showHint = false })
             ref={ref => (inputRef.current[index] = ref)}
             disabled={loading}
             className={`w-14 h-14 text-center text-xl font-semibold border-2 rounded-lg 
-            ${otp[index] ? 'border-indigo-500 bg-indigo-50' : 'border-gray-300'} 
-            focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 
+            ${otp[index] ? 'border-red-500 bg-red-50' : 'border-gray-300'} 
+            focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 
             disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200`}
             placeholder="•"
           />
@@ -504,14 +504,14 @@ const Login = () => {
       {showLoginSuccess && <SuccessAnimation message="Login successful! Redirecting..." />}
       {redirecting && <RedirectingAnimation />}
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-red-50 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md mx-auto">
           {step === 'phone' ? (
             <>
               <div className="text-center mb-8">
                 <div className="flex justify-center mb-4">
-                  <div className="bg-indigo-100 p-3 rounded-full">
-                    <PhoneIcon className="h-8 w-8 text-indigo-600" />
+                  <div className="bg-red-100 p-3 rounded-full">
+                    <PhoneIcon className="h-8 w-8 text-red-600" />
                   </div>
                 </div>
                 <h2 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
@@ -553,7 +553,7 @@ const Login = () => {
                         onChange={e => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
                         maxLength={10}
                         required
-                        className="block w-full pl-16 pr-3 py-4 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors text-lg"
+                        className="block w-full pl-16 pr-3 py-4 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors text-lg"
                         placeholder="9876543210"
                       />
                     </div>
@@ -562,7 +562,7 @@ const Login = () => {
                   <button
                     type="submit"
                     disabled={loading || phoneNumber.length !== 10}
-                    className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105"
+                    className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105"
                   >
                     {loading ? (
                       <>
@@ -584,7 +584,7 @@ const Login = () => {
                 <div className="text-center mt-6 pt-6 border-t border-gray-200">
                   <p className="text-sm text-gray-500">
                     Don't have an account?{' '}
-                    <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+                    <Link to="/register" className="font-medium text-red-600 hover:text-red-500 transition-colors">
                       Register here
                     </Link>
                   </p>
@@ -595,13 +595,13 @@ const Login = () => {
             <>
               <div className="text-center mb-8">
                 <div className="flex justify-center mb-4">
-                  <div className="bg-indigo-100 p-3 rounded-full">
-                    <ShieldCheckIcon className="h-8 w-8 text-indigo-600" />
+                  <div className="bg-red-100 p-3 rounded-full">
+                    <ShieldCheckIcon className="h-8 w-8 text-red-600" />
                   </div>
                 </div>
                 <h2 className="text-3xl font-bold text-gray-900 mb-2">Verify Your Phone</h2>
                 <p className="text-gray-600 mb-2">Enter the 4-digit code sent to</p>
-                <p className="text-indigo-600 font-semibold">+91 {phoneNumber}</p>
+                <p className="text-red-600 font-semibold">+91 {phoneNumber}</p>
                 {developmentMode && (
                   <p className="text-sm text-green-600 mt-2 font-medium">🧪 Test OTP: 1234</p>
                 )}
@@ -646,7 +646,7 @@ const Login = () => {
                         type="button"
                         onClick={handleResendOTP}
                         disabled={otpLoading}
-                        className="text-indigo-600 hover:text-indigo-500 font-medium disabled:opacity-50 transition-colors text-sm"
+                        className="text-red-600 hover:text-red-500 font-medium disabled:opacity-50 transition-colors text-sm"
                       >
                         {otpLoading ? 'Sending...' : 'Resend OTP'}
                       </button>
